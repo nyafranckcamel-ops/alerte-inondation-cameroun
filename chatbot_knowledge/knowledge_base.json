@@ -1,0 +1,79 @@
+{
+  "intents": [
+    {
+      "patterns": ["inondation", "inondations", "eau", "pluie", "crue", "fleuve", "déluge"],
+      "responses": [
+        "Les inondations sont fréquentes au Cameroun, surtout à Douala, Yaoundé et dans les zones basses. Il est important de surveiller les niveaux d'eau et d'évacuer les zones à risque.",
+        "Pour se protéger des inondations : montez en hauteur, ne traversez pas les zones inondées, préparez un kit d'urgence.",
+        "Les régions les plus touchées par les inondations sont : la région du Littoral (Douala), la région du Centre (Yaoundé), et la région de l'Extrême-Nord.",
+        "Une inondation peut être causée par de fortes pluies, la montée des eaux d'un fleuve, ou la rupture d'un barrage. Restez vigilant !"
+      ]
+    },
+    {
+      "patterns": ["éboulement", "eboulement", "glissement", "terrain", "pente", "montagne", "instable"],
+      "responses": [
+        "Les éboulements de terrain sont dangereux dans les zones montagneuses du Cameroun, notamment dans l'Ouest, le Nord-Ouest et le Sud-Ouest.",
+        "Soyez vigilant dans les zones en pente, surtout après de fortes pluies. Évitez de construire sur des pentes instables.",
+        "Les régions à risque d'éboulement sont : le Nord-Ouest (Bamenda), l'Ouest (Bafoussam), et certaines zones de l'Adamaoua.",
+        "Les signes d'un éboulement imminent : fissures dans le sol, bruits sourds, déformation du terrain."
+      ]
+    },
+    {
+      "patterns": ["tempête", "vent", "orage", "ouragan", "typhon", "rafale"],
+      "responses": [
+        "Les tempêtes au Cameroun peuvent être violentes, surtout pendant les saisons des pluies. Elles peuvent causer des dégâts importants.",
+        "Pour se protéger des tempêtes : rentrez les objets volants, restez à l'intérieur, évitez les arbres et les fils électriques.",
+        "Les régions côtières (Littoral, Sud-Ouest) sont les plus exposées aux tempêtes.",
+        "Une tempête peut être accompagnée de vents violents, de fortes pluies et d'éclairs. Restez à l'abri !"
+      ]
+    },
+    {
+      "patterns": ["construction", "bâtir", "construire", "terrain", "zone", "risque", "urbanisme"],
+      "responses": [
+        "Avant de construire, vérifiez toujours les risques naturels de la zone : inondation, éboulement, instabilité du sol.",
+        "Consultez les services d'urbanisme locaux et faites réaliser des études de sol avant tout projet de construction.",
+        "Évitez de construire dans les zones inondables, les pentes instables et les zones à risque reconnues.",
+        "Les zones à risque pour la construction au Cameroun sont identifiées par les services de la protection civile."
+      ]
+    },
+    {
+      "patterns": ["alerte", "alerter", "urgent", "danger", "sauver", "secours"],
+      "responses": [
+        "En cas d'alerte, suivez immédiatement les consignes des autorités locales. Préparez votre kit d'urgence et évacuez si nécessaire.",
+        "Les numéros d'urgence au Cameroun : SAMU (15), Pompiers (18), Police (17), Croix-Rouge (122).",
+        "Restez calme, écoutez la radio locale et suivez les instructions officielles.",
+        "Les alertes sont déclenchées lorsque le risque dépasse 60%. Vérifiez la carte pour voir les zones concernées."
+      ]
+    },
+    {
+      "patterns": ["région", "douala", "yaoundé", "bamenda", "nord", "sud", "cameroun", "ville", "province"],
+      "responses": [
+        "Le Cameroun est divisé en 10 régions, chacune ayant des risques spécifiques : inondations dans le Littoral, éboulements dans l'Ouest, tempêtes côtières au Sud-Ouest.",
+        "Pour connaître les risques spécifiques à votre région, utilisez la carte interactive de la plateforme.",
+        "Nous couvrons l'ensemble des régions du Cameroun pour vous fournir des alertes personnalisées."
+      ]
+    },
+    {
+      "patterns": ["prévention", "prevention", "protéger", "protection", "sécurité"],
+      "responses": [
+        "La prévention est essentielle face aux catastrophes naturelles. Voici quelques conseils : préparez un kit d'urgence, informez-vous sur les risques locaux, participez aux exercices d'évacuation.",
+        "Les autorités recommandent de toujours avoir un plan d'évacuation familial et de connaître les points de rassemblement.",
+        "La plateforme vous aide à anticiper les risques grâce à l'IA. Consultez régulièrement les alertes."
+      ]
+    },
+    {
+      "patterns": ["météo", "meteo", "climat", "pluviométrie", "précipitation"],
+      "responses": [
+        "Les données météo utilisées par la plateforme viennent de l'API OpenWeatherMap, en temps réel.",
+        "Les précipitations sont mesurées en mm par heure. Plus elles sont élevées, plus le risque d'inondation augmente.",
+        "Les vents sont mesurés en km/h. Au-delà de 60 km/h, le risque de tempête est significatif."
+      ]
+    }
+  ],
+  "default_responses": [
+    "Je suis votre assistant pour les risques naturels au Cameroun. Je peux vous aider sur les inondations, éboulements, tempêtes, et les zones à risque pour la construction.",
+    "N'hésitez pas à me poser une question spécifique sur une région, un type de catastrophe, ou les risques pour la construction.",
+    "Je suis là pour vous aider à mieux comprendre les risques naturels. Posez-moi une question !",
+    "Pour des conseils personnalisés, consultez les informations sur votre région dans la carte interactive."
+  ]
+}

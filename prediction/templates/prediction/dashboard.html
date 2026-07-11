@@ -1,0 +1,468 @@
+{% extends 'prediction/base.html' %}
+{% load static %}
+
+{% block title %}Tableau de bord - Alerte Catastrophes{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-lg-3 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-user-circle"></i> {{ user.username }}</h5>
+            </div>
+            <div class="card-body">
+                <p><i class="fas fa-envelope"></i> {{ user.email }}</p>
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'accounts:profile' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-user-edit"></i> Profil
+                    </a>
+                    <a href="{% url 'prediction:historique' %}" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-history"></i> Voir historique
+                    </a>
+                    <a href="{% url 'prediction:chatbot' %}" class="btn btn-outline-success btn-sm">
+                        <i class="fas fa-robot"></i> Assistant
+                    </a>
+                    <a href="{% url 'prediction:construction' %}" class="btn btn-outline-warning btn-sm">
+                        <i class="fas fa-hard-hat"></i> Construction
+                    </a>
+                    <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mt-3">
+            <div class="card-header bg-warning text-dark">
+                <h5>🧪 Test</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'prediction:test_alerte' %}" class="btn btn-danger w-100">
+                    <i class="fas fa-bell"></i> Tester alerte
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenu principal -->
+    <div class="col-lg-9">
+        <!-- Géolocalisation -->
+        <div class="geo-section mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5><i class="fas fa-map-marker-alt text-danger"></i> Ma position</h5>
+                    <p class="text-muted small">Cliquez pour analyser les risques à votre position</p>
+                </div>
+                <button id="geoBtn" class="btn btn-primary">
+                    <i class="fas fa-location-dot"></i> Analyser
+                </button>
+            </div>
+            <div id="geoStatus" class="mt-2 text-muted small"></div>
+            <div id="geoCoords" class="mt-1 text-muted small"></div>
+        </div>
+        
+        <!-- Recherche -->
+        <div class="search-section mb-4">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Rechercher un quartier...">
+                        <button class="btn btn-primary" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div id="searchResults" class="mt-2"></div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <span class="badge bg-info">🌍 Cameroun</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Résultat -->
+        <div id="resultContainer">
+            {% if quartier_risque %}
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-{% if quartier_risque.global > 60 %}danger{% elif quartier_risque.global > 40 %}warning{% else %}success{% endif %} text-white">
+                        <h5>📊 {{ quartier_risque.quartier }} - {{ quartier_risque.region }}</h5>
+                        <small>📍 {{ quartier_risque.lat|floatformat:4 }}, {{ quartier_risque.lng|floatformat:4 }}</small>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <h6>🌊 Inondation</h6>
+                                <div class="display-6">{{ quartier_risque.inondation }}%</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-{% if quartier_risque.inondation > 60 %}danger{% elif quartier_risque.inondation > 40 %}warning{% else %}success{% endif %}" 
+                                         style="width: {{ quartier_risque.inondation }}%;"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <h6>🏔️ Éboulement</h6>
+                                <div class="display-6">{{ quartier_risque.eboulement }}%</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-{% if quartier_risque.eboulement > 60 %}danger{% elif quartier_risque.eboulement > 40 %}warning{% else %}success{% endif %}" 
+                                         style="width: {{ quartier_risque.eboulement }}%;"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <h6>🌪️ Tempête</h6>
+                                <div class="display-6">{{ quartier_risque.tempete }}%</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-{% if quartier_risque.tempete > 60 %}danger{% elif quartier_risque.tempete > 40 %}warning{% else %}success{% endif %}" 
+                                         style="width: {{ quartier_risque.tempete }}%;"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <h6>🎯 Global</h6>
+                                <div class="display-6">{{ quartier_risque.global }}%</div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-{% if quartier_risque.global > 60 %}danger{% elif quartier_risque.global > 40 %}warning{% else %}success{% endif %}" 
+                                         style="width: {{ quartier_risque.global }}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <small>🌧️ Pluie {{ quartier_risque.pluie_mm }} mm | 💨 Vent {{ quartier_risque.vent_kmh }} km/h</small>
+                            {% if quartier_risque.global > 60 %}
+                                <div class="mt-2"><span class="badge bg-danger p-2">🚨 ALERTE RISQUE ÉLEVÉ</span></div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- 🗺️ CARTE -->
+        <div id="map" class="mb-4" style="height: 500px; border-radius: 15px; border: 3px solid #FCD116;"></div>
+        
+        <!-- Dernières analyses -->
+        {% if historique %}
+            <div class="card shadow">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h5><i class="fas fa-clock"></i> Dernières analyses</h5>
+                    <a href="{% url 'prediction:historique' %}" class="btn btn-light btn-sm">
+                        Voir tout <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Quartier</th>
+                                    <th>Score global</th>
+                                    <th>Détails</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for alert in historique|slice:":5" %}
+                                    <tr>
+                                        <td>{{ alert.created_at|date:"d/m/Y H:i" }}</td>
+                                        <td>{{ alert.quartier }}</td>
+                                        <td>
+                                            <span class="badge bg-{% if alert.global_score > 60 %}danger{% elif alert.global_score > 40 %}warning{% else %}success{% endif %}">
+                                                {{ alert.global_score }}%
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <small>
+                                                🌊{{ alert.inondation_score }}% 
+                                                🏔️{{ alert.eboulement_score }}% 
+                                                🌪️{{ alert.tempete_score }}%
+                                            </small>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ============================================
+// GÉOLOCALISATION - AVEC AFFICHAGE DES COORDONNÉES
+// ============================================
+document.getElementById('geoBtn').addEventListener('click', function() {
+    const status = document.getElementById('geoStatus');
+    const coords = document.getElementById('geoCoords');
+    status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Récupération de votre position...';
+    coords.innerHTML = '';
+    
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                status.innerHTML = '✅ Position trouvée. Analyse en cours...';
+                coords.innerHTML = `📍 Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`;
+                window.location.href = `/dashboard/?lat=${lat}&lng=${lng}`;
+            },
+            function(error) {
+                status.innerHTML = '❌ Impossible de récupérer votre position. Activez la géolocalisation.';
+                coords.innerHTML = '';
+                console.error(error);
+            },
+            { enableHighAccuracy: true }
+        );
+    } else {
+        status.innerHTML = '❌ Votre navigateur ne supporte pas la géolocalisation.';
+    }
+});
+
+// ============================================
+// RECHERCHE
+// ============================================
+let searchTimeout;
+
+document.getElementById('searchInput').addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    const query = this.value;
+    const resultsDiv = document.getElementById('searchResults');
+    
+    if (query.length < 2) {
+        resultsDiv.innerHTML = '';
+        return;
+    }
+    
+    searchTimeout = setTimeout(function() {
+        fetch(`/search/?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.results.length === 0) {
+                    resultsDiv.innerHTML = '<div class="alert alert-info mt-2">Aucun lieu trouvé.</div>';
+                    return;
+                }
+                
+                let html = '<div class="list-group mt-2">';
+                data.results.forEach(function(item) {
+                    html += `<a href="#" class="list-group-item list-group-item-action search-result" data-lat="${item.lat}" data-lng="${item.lng}">
+                        <i class="fas fa-map-pin text-danger"></i> ${item.nom} (${item.region})
+                    </a>`;
+                });
+                html += '</div>';
+                resultsDiv.innerHTML = html;
+                
+                document.querySelectorAll('.search-result').forEach(function(el) {
+                    el.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const lat = parseFloat(this.dataset.lat);
+                        const lng = parseFloat(this.dataset.lng);
+                        window.location.href = `/dashboard/?lat=${lat}&lng=${lng}`;
+                    });
+                });
+            })
+            .catch(err => console.error(err));
+    }, 300);
+});
+
+// ============================================
+// 🗺️ CARTE LEAFLET - CORRIGÉE (RÉINITIALISATION)
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialisation de la carte
+    var map = L.map('map').setView([5.0, 12.0], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+    
+    var marker = null;
+    var routingControl = null;
+    var clickHandler = null;
+    
+    var refuges = [
+        {nom: "Centre d'évacuation Bépanda", lat: 4.0536, lng: 9.7361},
+        {nom: "École publique Bonabéri", lat: 4.0751, lng: 9.6684},
+        {nom: "Stade de Ndogpassi", lat: 4.0202, lng: 9.7480},
+        {nom: "Mairie de Douala 1er", lat: 4.0475, lng: 9.7058}
+    ];
+
+    function getNearestRefuge(lat, lng) {
+        var minDist = Infinity;
+        var nearest = refuges[0];
+        for (var i = 0; i < refuges.length; i++) {
+            var r = refuges[i];
+            var dist = Math.sqrt(Math.pow(r.lat - lat, 2) + Math.pow(r.lng - lng, 2));
+            if (dist < minDist) {
+                minDist = dist;
+                nearest = r;
+            }
+        }
+        return nearest;
+    }
+    
+    function clearMapOverlays() {
+        if (marker) {
+            map.removeLayer(marker);
+            marker = null;
+        }
+        if (routingControl) {
+            map.removeControl(routingControl);
+            routingControl = null;
+        }
+    }
+    
+    function showRoute(lat, lng) {
+        clearMapOverlays();
+        var refuge = getNearestRefuge(lat, lng);
+        routingControl = L.Routing.control({
+            waypoints: [L.latLng(lat, lng), L.latLng(refuge.lat, refuge.lng)],
+            routeWhileDragging: false,
+            showAlternatives: false,
+            lineOptions: { styles: [{ color: 'red', weight: 5 }] },
+            addWaypoints: false,
+            draggableWaypoints: false
+        }).addTo(map);
+        map.fitBounds([[lat, lng], [refuge.lat, refuge.lng]]);
+    }
+    
+    window.showRoute = showRoute;
+    
+    // ✅ Fonction pour réinitialiser la carte (supprime tous les événements)
+    function resetMapInteractivity() {
+        // Supprimer l'ancien événement click s'il existe
+        if (clickHandler) {
+            map.off('click', clickHandler);
+            clickHandler = null;
+        }
+        // Nettoyer les overlays
+        clearMapOverlays();
+    }
+    
+    // ✅ Créer un nouvel événement click
+    function setupMapClick() {
+        // Réinitialiser d'abord
+        resetMapInteractivity();
+        
+        // Définir le nouveau handler
+        clickHandler = function(e) {
+            // Nettoyer les anciens overlays
+            clearMapOverlays();
+            
+            // Ajouter un marqueur
+            marker = L.marker(e.latlng).addTo(map);
+            
+            // Afficher le chargement
+            var resultContainer = document.getElementById('resultContainer');
+            resultContainer.innerHTML = `
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5>⏳ Analyse en cours...</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p class="mt-2">L'IA analyse les risques...</p>
+                    </div>
+                </div>
+            `;
+            
+            fetch(`/api/prediction/?lat=${e.latlng.lat}&lng=${e.latlng.lng}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        resultContainer.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+                        return;
+                    }
+                    
+                    var html = `
+                        <div class="card shadow mb-4">
+                            <div class="card-header bg-${data.global > 60 ? 'danger' : data.global > 40 ? 'warning' : 'success'} text-white">
+                                <h5>📊 ${data.quartier} - ${data.region}</h5>
+                                <small>📍 ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}</small>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-3">
+                                        <h6>🌊 Inondation</h6>
+                                        <div class="display-6">${data.inondation}%</div>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-${data.inondation > 60 ? 'danger' : data.inondation > 40 ? 'warning' : 'success'}" 
+                                                 style="width: ${data.inondation}%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h6>🏔️ Éboulement</h6>
+                                        <div class="display-6">${data.eboulement}%</div>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-${data.eboulement > 60 ? 'danger' : data.eboulement > 40 ? 'warning' : 'success'}" 
+                                                 style="width: ${data.eboulement}%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h6>🌪️ Tempête</h6>
+                                        <div class="display-6">${data.tempete}%</div>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-${data.tempete > 60 ? 'danger' : data.tempete > 40 ? 'warning' : 'success'}" 
+                                                 style="width: ${data.tempete}%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h6>🎯 Global</h6>
+                                        <div class="display-6">${data.global}%</div>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-${data.global > 60 ? 'danger' : data.global > 40 ? 'warning' : 'success'}" 
+                                                 style="width: ${data.global}%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <small>🌧️ Pluie ${data.pluie_mm} mm | 💨 Vent ${data.vent_kmh} km/h</small>
+                                </div>
+                                ${data.global > 60 ? `
+                                    <div class="mt-2 text-center">
+                                        <button onclick="window.showRoute(${e.latlng.lat}, ${e.latlng.lng})" class="btn btn-danger">
+                                            🆘 Itinéraire de secours
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                    
+                    resultContainer.innerHTML = html;
+                })
+                .catch(err => {
+                    console.error(err);
+                    resultContainer.innerHTML = `<div class="alert alert-danger">❌ Erreur lors de l'analyse.</div>`;
+                });
+        };
+        
+        // Ajouter l'événement click
+        map.on('click', clickHandler);
+    }
+    
+    // ✅ Configurer la carte
+    setupMapClick();
+    
+    // ✅ Fonction de réinitialisation complète (appelable depuis la console)
+    window.resetMap = function() {
+        setupMapClick();
+        map.setView([5.0, 12.0], 6);
+        clearMapOverlays();
+        document.getElementById('resultContainer').innerHTML = '';
+        console.log('🗺️ Carte réinitialisée');
+    };
+    
+    // Si résultat déjà présent
+    {% if quartier_risque %}
+        var lat = {{ quartier_risque.lat|default:'4.0519' }};
+        var lng = {{ quartier_risque.lng|default:'9.7357' }};
+        marker = L.marker([lat, lng]).addTo(map);
+        map.setView([lat, lng], 10);
+        
+        {% if quartier_risque.global > 60 %}
+        window.showRoute(lat, lng);
+        {% endif %}
+    {% endif %}
+});
+</script>
+{% endblock %}

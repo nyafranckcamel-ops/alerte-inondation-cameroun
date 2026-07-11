@@ -1,0 +1,31 @@
+{% extends 'prediction/base.html' %}
+
+{% block title %}Mon Profil - Alerte Inondation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5>👤 Informations</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Nom :</strong> {{ user.username }}</p>
+                <p><strong>Email :</strong> {{ user.email }}</p>
+                <p><strong>Membre depuis :</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+                <a href="{% url 'accounts:logout' %}" class="btn btn-danger w-100">Se déconnecter</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h5>📊 Historique des alertes</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Aucune alerte pour le moment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

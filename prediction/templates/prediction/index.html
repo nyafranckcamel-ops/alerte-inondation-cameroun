@@ -1,0 +1,239 @@
+{% extends 'prediction/base.html' %}
+{% load static %}
+{% block title %}Accueil - Alerte Catastrophes Cameroun{% endblock %}
+
+{% block content %}
+<!-- Section Héro -->
+<div class="row align-items-center mb-5">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold" style="color: var(--cameroon-green);">
+            🌍 Alerte Catastrophes
+            <span style="color: var(--cameroon-yellow);">Cameroun</span>
+        </h1>
+        <p class="lead">
+            Plateforme nationale de surveillance et d'alerte précoce aux catastrophes naturelles 
+            basée sur l'Intelligence Artificielle.
+        </p>
+        <p class="text-muted">
+            🏔️ Éboulements &nbsp;|&nbsp; 🌊 Inondations &nbsp;|&nbsp; 🌪️ Tempêtes
+        </p>
+        <div class="d-flex gap-3 mt-4 flex-wrap">
+            {% if user.is_authenticated %}
+                <a href="{% url 'prediction:dashboard' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-tachometer-alt"></i> Tableau de bord
+                </a>
+                <a href="{% url 'prediction:chatbot' %}" class="btn btn-success btn-lg">
+                    <i class="fas fa-robot"></i> Assistant IA
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-success btn-lg">
+                    <i class="fas fa-user-plus"></i> S'inscrire
+                </a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <div style="background: linear-gradient(135deg, #007A5E, #CE1126); border-radius: 20px; padding: 40px 20px; color: white; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(252, 209, 22, 0.1); border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: -80px; left: -30px; width: 250px; height: 250px; background: rgba(252, 209, 22, 0.08); border-radius: 50%;"></div>
+            <i class="fas fa-map-marked-alt fa-5x mb-3" style="color: #FCD116; position: relative; z-index: 1;"></i>
+            <h3 style="color: #FCD116; position: relative; z-index: 1;">Cameroun</h3>
+            <p style="position: relative; z-index: 1;">Surveillance multi-risques en temps réel</p>
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px; position: relative; z-index: 1;">
+                <span style="background: #007A5E; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;">🌊</span>
+                <span style="background: #CE1126; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;">🏔️</span>
+                <span style="background: #FCD116; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #333;">🌪️</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistiques -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3 col-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-city fa-2x text-primary"></i>
+                <h3 class="mt-2">40+</h3>
+                <p class="text-muted small">Quartiers surveillés</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-map fa-2x text-success"></i>
+                <h3 class="mt-2">10</h3>
+                <p class="text-muted small">Régions couvertes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-bolt fa-2x text-warning"></i>
+                <h3 class="mt-2">3</h3>
+                <p class="text-muted small">Types de risques</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-clock fa-2x text-info"></i>
+                <h3 class="mt-2">Temps réel</h3>
+                <p class="text-muted small">Données météo live</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services -->
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                <h5>Intelligence Artificielle</h5>
+                <p class="text-muted">
+                    Analyse en temps réel des données météo et géographiques 
+                    pour prédire les risques par quartier.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-bell fa-3x text-danger mb-3"></i>
+                <h5>Alertes personnalisées</h5>
+                <p class="text-muted">
+                    Notifications automatiques par email en cas de risque 
+                    élevé dans votre quartier.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-robot fa-3x text-success mb-3"></i>
+                <h5>Assistant Intelligent</h5>
+                <p class="text-muted">
+                    Chatbot IA pour répondre à vos questions sur les risques 
+                    et la construction au Cameroun.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cartes des régions -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-map-marked-alt"></i> Risques par région</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-3 rounded" style="background: #fff5f5; border-left: 4px solid var(--cameroon-red);">
+                            <h6>🌊 Littoral</h6>
+                            <small class="text-muted">Inondations : Élevé • Éboulements : Faible • Tempêtes : Modéré</small>
+                            <p class="mt-1 mb-0"><span class="badge bg-danger">Très élevé</span> Bépanda, Bonabéri</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded" style="background: #fff8f0; border-left: 4px solid var(--cameroon-yellow);">
+                            <h6>🏔️ Ouest</h6>
+                            <small class="text-muted">Inondations : Faible • Éboulements : Très élevé • Tempêtes : Modéré</small>
+                            <p class="mt-1 mb-0"><span class="badge bg-danger">Très élevé</span> Bafoussam 1er</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded" style="background: #f0faf5; border-left: 4px solid var(--cameroon-green);">
+                            <h6>🌪️ Sud-Ouest</h6>
+                            <small class="text-muted">Inondations : Modéré • Éboulements : Élevé • Tempêtes : Élevé</small>
+                            <p class="mt-1 mb-0"><span class="badge bg-danger">Élevé</span> Buéa, Limbe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section construction -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h5><i class="fas fa-hard-hat"></i> Zones à risque pour la construction</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="alert alert-danger">
+                            <strong>🚫 Zones à éviter :</strong>
+                            <ul class="mb-0 mt-1">
+                                <li>Bépanda, Bonabéri (Littoral) - Inondations très élevées</li>
+                                <li>Bafoussam 1er (Ouest) - Éboulements très élevés</li>
+                                <li>Buéa I (Sud-Ouest) - Éboulements + Tempêtes</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-success">
+                            <strong>✅ Zones plus sûres :</strong>
+                            <ul class="mb-0 mt-1">
+                                <li>Garoua (Nord) - Risques modérés</li>
+                                <li>Meiganga (Adamaoua) - Risques faibles</li>
+                                <li>Etoudi (Centre) - Risques faibles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{% url 'prediction:construction' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-right"></i> Voir toutes les zones
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Appel à l'action -->
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <div class="p-4 rounded" style="background: linear-gradient(135deg, #007A5E, #CE1126); color: white;">
+            <h3>Prêt à protéger votre communauté ?</h3>
+            <p class="mb-3">Inscrivez-vous pour recevoir des alertes personnalisées dans votre quartier.</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'prediction:dashboard' %}" class="btn btn-warning btn-lg">
+                    <i class="fas fa-tachometer-alt"></i> Accéder au tableau de bord
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-warning btn-lg">
+                    <i class="fas fa-user-plus"></i> Créer un compte
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Footer info -->
+<div class="row mt-4">
+    <div class="col-12 text-center text-muted">
+        <small>
+            <i class="fas fa-database"></i> Données météo : OpenWeatherMap &nbsp;|&nbsp;
+            <i class="fas fa-map"></i> Cartographie : OpenStreetMap &nbsp;|&nbsp;
+            <i class="fas fa-robot"></i> IA : Random Forest
+        </small>
+    </div>
+</div>
+{% endblock %}

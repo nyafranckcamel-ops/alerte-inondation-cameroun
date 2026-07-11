@@ -1,0 +1,102 @@
+[
+  {
+    "quartier": "Bépanda",
+    "region": "Littoral",
+    "lat": 4.0525,
+    "lng": 9.7350,
+    "risque_eboulement": "faible",
+    "risque_inondation": "tres_eleve",
+    "risque_tempete": "modere",
+    "recommandation": "Zone fortement inondable. Déconseillé pour la construction. Ne pas construire sans études hydrologiques approfondies."
+  },
+  {
+    "quartier": "Bonabéri",
+    "region": "Littoral",
+    "lat": 4.0760,
+    "lng": 9.6670,
+    "risque_eboulement": "faible",
+    "risque_inondation": "tres_eleve",
+    "risque_tempete": "modere",
+    "recommandation": "Zone très proche du fleuve Wouri. Construction fortement déconseillée. Risque d'inondation majeur."
+  },
+  {
+    "quartier": "Bamenda",
+    "region": "Nord-Ouest",
+    "lat": 5.9360,
+    "lng": 10.1500,
+    "risque_eboulement": "eleve",
+    "risque_inondation": "modere",
+    "risque_tempete": "modere",
+    "recommandation": "Zone montagneuse à risque d'éboulement. Construction sur pente nécessite des études de sol approfondies."
+  },
+  {
+    "quartier": "Bafoussam",
+    "region": "Ouest",
+    "lat": 5.4800,
+    "lng": 10.4200,
+    "risque_eboulement": "tres_eleve",
+    "risque_inondation": "faible",
+    "risque_tempete": "modere",
+    "recommandation": "Région très montagneuse. Risque élevé d'éboulement. Construction sur pentes raides très dangereuse."
+  },
+  {
+    "quartier": "Yaoundé",
+    "region": "Centre",
+    "lat": 3.8480,
+    "lng": 11.5021,
+    "risque_eboulement": "modere",
+    "risque_inondation": "modere",
+    "risque_tempete": "faible",
+    "recommandation": "Risque modéré. Construire avec précautions, surtout dans les zones basses."
+  },
+  {
+    "quartier": "Buéa",
+    "region": "Sud-Ouest",
+    "lat": 4.1500,
+    "lng": 9.2300,
+    "risque_eboulement": "eleve",
+    "risque_inondation": "modere",
+    "risque_tempete": "eleve",
+    "recommandation": "Zone côtière et montagneuse. Risque de tempêtes et d'éboulements. Construction déconseillée sur les pentes."
+  },
+  {
+    "quartier": "Limbe",
+    "region": "Sud-Ouest",
+    "lat": 4.0200,
+    "lng": 9.2100,
+    "risque_eboulement": "modere",
+    "risque_inondation": "modere",
+    "risque_tempete": "eleve",
+    "recommandation": "Zone côtière exposée aux tempêtes. Construire avec des matériaux résistants."
+  },
+  {
+    "quartier": "Maroua",
+    "region": "Extrême-Nord",
+    "lat": 10.5900,
+    "lng": 14.3200,
+    "risque_eboulement": "faible",
+    "risque_inondation": "eleve",
+    "risque_tempete": "faible",
+    "recommandation": "Zone semi-aride sujette aux inondations soudaines. Construire en hauteur."
+  },
+  {
+    "quartier": "Garoua",
+    "region": "Nord",
+    "lat": 9.3000,
+    "lng": 13.4000,
+    "risque_eboulement": "faible",
+    "risque_inondation": "modere",
+    "risque_tempete": "faible",
+    "recommandation": "Zone proche du fleuve Bénoué. Risque modéré d'inondation."
+  },
+  {
+    "quartier": "Kribi",
+    "region": "Sud",
+    "lat": 2.9400,
+    "lng": 9.9000,
+    "risque_eboulement": "faible",
+    "risque_inondation": "eleve",
+    "risque_tempete": "eleve",
+    "recommandation": "Zone côtière sujette aux inondations et tempêtes. Construction déconseillée près du littoral."
+  }
+]

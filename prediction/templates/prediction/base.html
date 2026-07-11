@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Alerte Catastrophes - Cameroun{% endblock %}</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <style>
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+    <!-- Navigation - FOND FONCÉ -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #007A5E 0%, #004d3a 100%) !important; border-bottom: 4px solid #FCD116 !important;">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'prediction:index' %}" style="color: #FFFFFF !important;">
+                <img src="{% static 'img/cameroun-flag.svg' %}" alt="Cameroun" height="30" class="d-inline-block align-top me-2">
+                <span style="color: #FFFFFF !important;">Alerte Catastrophes</span>
+                <span style="color: #FCD116 !important; font-size: 0.9rem;">Cameroun</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'prediction:index' %}" style="color: #FFFFFF !important;">
+                            <i class="fas fa-home"></i> Accueil
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'prediction:dashboard' %}" style="color: #FFFFFF !important;">
+                                <i class="fas fa-tachometer-alt"></i> Tableau de bord
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'prediction:chatbot' %}" style="color: #FFFFFF !important;">
+                                <i class="fas fa-robot"></i> Assistant
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'prediction:construction' %}" style="color: #FFFFFF !important;">
+                                <i class="fas fa-hard-hat"></i> Construction
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'prediction:conseils' %}" style="color: #FFFFFF !important;">
+                                <i class="fas fa-video"></i> Conseils
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" style="color: #FFFFFF !important;">
+                                <i class="fas fa-user-circle"></i> {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">
+                                    <i class="fas fa-user"></i> Profil
+                                </a></li>
+                                <li><a class="dropdown-item" href="{% url 'prediction:historique' %}">
+                                    <i class="fas fa-history"></i> Historique
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{% url 'accounts:logout' %}">
+                                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                                </a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'prediction:conseils' %}" style="color: #FFFFFF !important;">
+                                <i class="fas fa-video"></i> Conseils
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-light btn-sm px-3" href="{% url 'accounts:login' %}" style="color: #FFFFFF !important; border-color: rgba(255,255,255,0.5);">
+                                <i class="fas fa-sign-in-alt"></i> Connexion
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-success btn-sm px-3" href="{% url 'accounts:register' %}" style="background: #FCD116 !important; color: #1a1a1a !important; border-color: #FCD116 !important;">
+                                <i class="fas fa-user-plus"></i> Inscription
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Contenu principal -->
+    <main class="container mt-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer - FOND FONCÉ -->
+    <footer class="footer mt-5 py-3" style="background: linear-gradient(135deg, #004d3a 0%, #002b20 100%) !important; border-top: 4px solid #FCD116 !important;">
+        <div class="container text-center">
+            <span style="color: rgba(255, 255, 255, 0.8) !important;">
+                © 2024 Alerte Catastrophes Cameroun - Projet DUT | 
+                <i class="fas fa-map-marked-alt" style="color: #CE1126 !important;"></i> 
+                Surveillance multi-risques : Inondations • Éboulements • Tempêtes
+            </span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

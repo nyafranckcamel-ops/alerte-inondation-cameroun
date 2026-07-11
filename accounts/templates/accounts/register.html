@@ -1,0 +1,26 @@
+{% extends 'prediction/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Inscription - Alerte Inondation{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h4>📝 Inscription</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-success w-100 mt-3">S'inscrire</button>
+                </form>
+                <p class="text-center mt-3">
+                    Déjà un compte ? <a href="{% url 'accounts:login' %}">Connectez-vous</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends 'prediction/base.html' %}
+{% load static %}
+
+{% block title %}Assistant Intelligent{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-robot"></i> Assistant</h5>
+            </div>
+            <div class="card-body">
+                <p>Posez-moi une question sur :</p>
+                <ul>
+                    <li>🌊 Inondations</li>
+                    <li>🏔️ Éboulements</li>
+                    <li>🌪️ Tempêtes</li>
+                    <li>🏗️ Construction</li>
+                    <li>📍 Quartiers du Cameroun</li>
+                </ul>
+                <hr>
+                <div class="alert alert-info">
+                    <strong>Exemples :</strong>
+                    <ul class="mt-2 mb-0">
+                        <li>"Risques à Douala ?"</li>
+                        <li>"Inondations à Bépanda ?"</li>
+                        <li>"Peut-on construire à Bafoussam ?"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-comments"></i> Conversation</h5>
+            </div>
+            <div class="card-body" style="background: #f8f9fa;">
+                <!-- Zone des messages -->
+                <div id="chatMessages" class="chat-container" style="height: 400px; overflow-y: auto; padding: 15px; background: #ffffff; border-radius: 10px; border: 1px solid #ddd;">
+                    <div class="text-center text-muted my-4" id="welcomeMessage">
+                        <i class="fas fa-robot fa-3x mb-2" style="color: #6c757d;"></i>
+                        <p style="color: #6c757d;">Bonjour ! Je suis votre assistant. Posez-moi une question.</p>
+                    </div>
+                </div>
+                
+                <!-- Zone de saisie -->
+                <div class="input-group mt-3">
+                    <input type="text" id="chatInput" class="form-control" placeholder="Votre question..." 
+                           onkeypress="if(event.key==='Enter') sendMessage()">
+                    <button class="btn btn-primary" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Envoyer
+                    </button>
+                </div>
+                <div class="mt-2 text-muted small">
+                    <i class="fas fa-info-circle"></i> L'assistant répond instantanément
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ============================================
+// CHATBOT - VERSION CORRIGÉE
+// ============================================
+
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (!message) {
+        return;
+    }
+    
+    const messagesDiv = document.getElementById('chatMessages');
+    
+    // Supprimer le message de bienvenue s'il existe
+    const welcomeMsg = document.getElementById('welcomeMessage');
+    if (welcomeMsg) {
+        welcomeMsg.remove();
+    }
+    
+    // Afficher le message de l'utilisateur
+    const userDiv = document.createElement('div');
+    userDiv.style.cssText = 'text-align: right; margin-bottom: 10px;';
+    userDiv.innerHTML = `<span style="background: #007A5E; color: white; padding: 10px 15px; border-radius: 15px 15px 5px 15px; display: inline-block; max-width: 70%;">${message}</span>`;
+    messagesDiv.appendChild(userDiv);
+    
+    // Vider l'input
+    input.value = '';
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    
+    // Afficher "Réflexion..."
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = 'loadingMessage';
+    loadingDiv.style.cssText = 'text-align: left; margin-bottom: 10px;';
+    loadingDiv.innerHTML = `<span style="background: #e9ecef; color: #333; padding: 10px 15px; border-radius: 15px 15px 15px 5px; display: inline-block; max-width: 70%;"><i class="fas fa-spinner fa-spin"></i> Réflexion...</span>`;
+    messagesDiv.appendChild(loadingDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    
+    // Appel API
+    fetch('/chatbot/api/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ message: message })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Erreur serveur');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Supprimer "Réflexion..."
+        const loadingEl = document.getElementById('loadingMessage');
+        if (loadingEl) {
+            loadingEl.remove();
+        }
+        
+        // Afficher la réponse du bot
+        const botDiv = document.createElement('div');
+        botDiv.style.cssText = 'text-align: left; margin-bottom: 10px;';
+        botDiv.innerHTML = `<span style="background: #e9ecef; color: #333; padding: 10px 15px; border-radius: 15px 15px 15px 5px; display: inline-block; max-width: 70%;">${data.response || "Je n'ai pas compris."}</span>`;
+        messagesDiv.appendChild(botDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    })
+    .catch(err => {
+        console.error('Erreur:', err);
+        
+        // Supprimer "Réflexion..."
+        const loadingEl = document.getElementById('loadingMessage');
+        if (loadingEl) {
+            loadingEl.remove();
+        }
+        
+        // Afficher un message d'erreur
+        const errorDiv = document.createElement('div');
+        errorDiv.style.cssText = 'text-align: left; margin-bottom: 10px;';
+        errorDiv.innerHTML = `<span style="background: #f8d7da; color: #721c24; padding: 10px 15px; border-radius: 15px 15px 15px 5px; display: inline-block; max-width: 70%;">⏳ Erreur de connexion. Réessayez.</span>`;
+        messagesDiv.appendChild(errorDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    });
+}
+
+// Fonction pour récupérer le token CSRF
+function getCsrfToken() {
+    const cookieValue = document.cookie
+        .split('; ')
+        .find(row => row.startsWith('csrftoken='));
+    return cookieValue ? cookieValue.split('=')[1] : '';
+}
+
+// Envoyer avec la touche Entrée
+document.getElementById('chatInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
+});
+</script>
+{% endblock %}

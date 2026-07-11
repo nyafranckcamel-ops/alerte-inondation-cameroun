@@ -1,0 +1,132 @@
+{% extends 'prediction/base.html' %}
+{% load static %}
+
+{% block title %}Zones à risque pour la construction{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h5><i class="fas fa-hard-hat"></i> Zones à risque pour la construction au Cameroun</h5>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    Cette section identifie les zones à risque pour la construction.
+                    Consultez les informations avant tout projet immobilier.
+                </p>
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <strong>Attention :</strong> Ces informations sont indicatives. Consultez toujours les autorités locales avant toute construction.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-map-marked-alt"></i> Zones identifiées</h5>
+            </div>
+            <div class="card-body">
+                {% if zones %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Quartier</th>
+                                    <th>Région</th>
+                                    <th>Éboulement</th>
+                                    <th>Inondation</th>
+                                    <th>Tempête</th>
+                                    <th>Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for zone in zones %}
+                                    <tr>
+                                        <td><strong>{{ zone.quartier }}</strong></td>
+                                        <td>{{ zone.region }}</td>
+                                        <td>
+                                            <span class="badge bg-{% if zone.risque_eboulement == 'tres_eleve' %}danger{% elif zone.risque_eboulement == 'eleve' %}danger{% elif zone.risque_eboulement == 'modere' %}warning{% else %}success{% endif %}">
+                                                {{ zone.risque_eboulement }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{% if zone.risque_inondation == 'tres_eleve' %}danger{% elif zone.risque_inondation == 'eleve' %}danger{% elif zone.risque_inondation == 'modere' %}warning{% else %}success{% endif %}">
+                                                {{ zone.risque_inondation }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{% if zone.risque_tempete == 'eleve' %}danger{% elif zone.risque_tempete == 'modere' %}warning{% else %}success{% endif %}">
+                                                {{ zone.risque_tempete }}
+                                            </span>
+                                        </td>
+                                        <td><small>{{ zone.recommandation|truncatechars:60 }}</small></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-info-circle fa-2x text-muted"></i>
+                        <p class="text-muted">Aucune zone identifiée pour le moment.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h5><i class="fas fa-times-circle"></i> Zones à éviter</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item list-group-item-danger">
+                        <strong>Bépanda, Bonabéri (Littoral)</strong> - Très forte inondation
+                    </li>
+                    <li class="list-group-item list-group-item-danger">
+                        <strong>Bafoussam (Ouest)</strong> - Très fort éboulement
+                    </li>
+                    <li class="list-group-item list-group-item-danger">
+                        <strong>Buéa (Sud-Ouest)</strong> - Éboulement + Tempête
+                    </li>
+                    <li class="list-group-item list-group-item-warning">
+                        <strong>Bamenda (Nord-Ouest)</strong> - Fort éboulement
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-check-circle"></i> Zones plus sûres</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item list-group-item-success">
+                        <strong>Garoua (Nord)</strong> - Risques faibles à modérés
+                    </li>
+                    <li class="list-group-item list-group-item-success">
+                        <strong>Maroua (Extrême-Nord)</strong> - Risques modérés
+                    </li>
+                    <li class="list-group-item list-group-item-info">
+                        <strong>Bertoua (Est)</strong> - Risques modérés
+                    </li>
+                </ul>
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-lightbulb"></i> Même dans ces zones, faites toujours réaliser une étude de sol !
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
